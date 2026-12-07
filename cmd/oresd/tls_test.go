@@ -133,6 +133,7 @@ func TestBuildTLSConfig(t *testing.T) {
 
 		assert.Equal(t, uint16(tls.VersionTLS12), cfg.MinVersion)
 		assert.NotEmpty(t, cfg.CipherSuites)
+		assert.Empty(t, cfg.CurvePreferences, "a pin would turn off Go's hybrid ML-KEM key exchange")
 		assert.Equal(t, tls.NoClientCert, cfg.ClientAuth)
 	})
 
